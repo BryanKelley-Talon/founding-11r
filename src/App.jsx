@@ -26,6 +26,8 @@ const SAVE_KEY = META.saveKey
 const DECISION_LETTERS = ['a', 'b', 'c', 'd', 'e']
 // Meter scale: this game runs 0–5 (Unity/Interest/Liberty); 1900 runs 0–100.
 const METER_MAX = game.meters?.max || 100
+// Home timeline (the Flashpoint landing page) — exit link at chapter/game end.
+const TIMELINE_URL = 'https://flashpointhistory.com'
 
 // Chapter-select metadata derived from the chapters themselves.
 const ALL_CHAPTER_META = CHAPTERS.map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle }))
@@ -511,6 +513,7 @@ function ChapterEnd({ chapter, onHub }) {
         <button className="btn btn-primary" onClick={onHub}>
           {chapter.id < CHAPTERS.length ? 'Next Chapter →' : 'Final Verdict →'}
         </button>
+        <a className="btn btn-secondary" href={TIMELINE_URL}>↩ Flashpoint Timeline</a>
       </div>
     </div>
   )
@@ -548,7 +551,10 @@ function VerdictScreen({ meters, onHub }) {
       <p className="body-text" style={{ fontSize: 13, color: '#6a5a42' }}>
         Use the reflection journal to connect these outcomes to the Regents standards. Play again to explore how different choices shape different historical outcomes.
       </p>
-      <button className="btn btn-secondary" onClick={onHub} style={{ marginTop: 8 }}>Back to Chapter Select</button>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+        <button className="btn btn-secondary" onClick={onHub}>Back to Chapter Select</button>
+        <a className="btn btn-primary" href={TIMELINE_URL}>↩ All Flashpoint Games</a>
+      </div>
     </div>
   )
 }
