@@ -314,7 +314,7 @@ export const game = {
       "quote": "",
       "quoteSource": "",
       "context": [
-        "You are Thayendanegea — Joseph Brant — Mohawk, of the Haudenosaunee Confederacy. You are literate, mission-educated, and clear-eyed about a truth the colonists prefer to ignore: the land they call 'the frontier' is your nation's home. The King's Proclamation Line of 1763 is the one thing standing between your people and the flood of settlers and speculators pressing west. Now the colonists are beginning to unite — and their unity terrifies you, because a united colonial front means an unstoppable one, pushing onto Haudenosaunee land. Both sides make promises. You must decide whose promises are worth less."
+        "You are Thayendanegea — Joseph Brant — Mohawk, of the Haudenosaunee Confederacy. You are literate, mission-educated, and clear-eyed about a truth the colonists prefer to ignore: the land they call 'the frontier' is your nation's home. The King's Proclamation Line of 1763 is the one thing standing between your people and the flood of settlers and speculators pressing west. Now the colonists have united against the King, and their war has reached the Mohawk Valley — and their unity terrifies you, because a united colonial front means an unstoppable one, pushing onto Haudenosaunee land. Both sides make promises. You must decide whose promises are worth less."
       ],
       "decisions": [
         {
@@ -427,8 +427,8 @@ export const game = {
               "text": "Read the plan to Congress now",
               "consequence": "You read it aloud. Congress lets you, on one condition: it stays out of the official record. Most delegates aren't ready to talk about a permanent union while they still hope for peace with the King. But the idea is in the room now, and a year from now Congress will need a plan of union after all.",
               "meters": {
-                "Unity": 2,
-                "Liberty": -2
+                "Liberty": 1,
+                "Unity": -1
               }
             },
             {
@@ -436,12 +436,12 @@ export const game = {
               "text": "Hold the plan until the moderates are ready",
               "consequence": "You keep the plan in your pocket and let the moderates make one more try for peace. You keep their trust, and you lose a little time. When Congress finally needs a plan of union, it will have to build one in a hurry.",
               "meters": {
-                "Liberty": 1,
-                "Unity": -2
+                "Unity": 1,
+                "Liberty": -1
               }
             }
           ],
-          "hooks": "Directly sets up the 11.2 compromises (Three-Fifths, the slave-trade clause). The prediction hook is loaded here."
+          "hooks": "Franklin's July 1775 plan of union, kept off the record, foreshadows the Articles in Ch 7."
         }
       ],
       "hingeQuestion": {
@@ -462,7 +462,7 @@ export const game = {
       "quote": "We hold these truths to be self-evident, that all men are created equal.",
       "quoteSource": "Declaration of Independence, 1776",
       "context": [
-        "You are Benjamin Franklin, editing the document that will announce a new nation to the world. Jefferson has written words that will outlive all of you: that all men are created equal, endowed with unalienable rights. You believe those words. You also know the union just agreed to keep millions enslaved, to push Brant's people off their land, to leave out the Loyalists, the women, the poor. The Declaration is the most powerful promise ever written — and everyone in the room knows it will not be kept for everyone. The question is what to do with a promise you cannot yet fulfill."
+        "You are Benjamin Franklin, editing the document that will announce a new nation to the world. Jefferson has written words that will outlive all of you: that all men are created equal, endowed with unalienable rights. You believe those words. You also know this promise leaves out the half million people enslaved in these colonies, Brant's people and their land, the Loyalists, the women, the poor. The Declaration is the most powerful promise ever written — and everyone in the room knows it will not be kept for everyone. The question is what to do with a promise you cannot yet fulfill."
       ],
       "decisions": [
         {
@@ -536,7 +536,7 @@ export const game = {
       "quote": "",
       "quoteSource": "",
       "context": [
-        "You have your union. After Albany's failure, after twenty years, the thirteen colonies have finally agreed to bind themselves together — in the Articles of Confederation. But look at what they built. Having just fought a king for taking too much power, the states have created a central government almost too weak to function: no power to tax, no power to enforce, thirteen states still guarding their sovereignty like the day they refused you at Albany. You united them at last. The question is whether the bond will hold — or whether you've simply proven, again, how hard it is for people who share a cause to truly stand together."
+        "You are in Paris, three thousand miles from the union you serve. After Albany's failure, after twenty years, the thirteen states have finally agreed to bind themselves together — in the Articles of Confederation. But look at what they built. Having just fought a king for taking too much power, the states have created a central government almost too weak to function: no power to tax, no power to enforce, thirteen states still guarding their sovereignty like the day they refused you at Albany. Now you must ask a foreign king to bet on it. The question is whether the bond will hold — or whether it proves, again, how hard it is for people who share a cause to truly stand together."
       ],
       "decisions": [
         {
@@ -593,7 +593,7 @@ export const game = {
         }
       ],
       "hingeQuestion": {
-        "question": "PREDICTION — Franklin united the states at last, but into a bond so weak many feared it would break at the first real crisis. Based on everything you've just lived through, predict: what happens when this fragile union faces its first serious test? Write your prediction now — you'll return to it when you reach the next era.",
+        "question": "PREDICTION — The states united at last, but into a bond so weak many feared it would break at the first real crisis. Based on everything you've just lived through, predict: what happens when this fragile union faces its first serious test? Write your prediction now — you'll return to it when you reach the next era.",
         "reflection": true,
         "prediction": true
       }
