@@ -306,11 +306,11 @@ export const game = {
       "id": 4,
       "roleId": "brant",
       "title": "The Land the Line Protected",
-      "subtitle": "Haudenosaunee (Iroquois) territory, the Mohawk Valley · 1768–1774",
+      "subtitle": "Haudenosaunee (Iroquois) territory, the Mohawk Valley · 1775–1777",
       "accentColor": "#7B3F00",
-      "role": "Joseph Brant (Thayendanegea), Mohawk leader of the Haudenosaunee, weighing which side's promises to trust as colonial unity grows.",
+      "role": "Joseph Brant (Thayendanegea), a young Mohawk war leader and interpreter, weighing which side's promises to trust as the war comes to Haudenosaunee land.",
       "setting": "Haudenosaunee (Iroquois) territory, the Mohawk Valley",
-      "years": "1768–1774",
+      "years": "1775–1777",
       "quote": "",
       "quoteSource": "",
       "context": [
@@ -318,7 +318,7 @@ export const game = {
       ],
       "decisions": [
         {
-          "year": "1768",
+          "year": "1775",
           "situation": "Colonial settlers keep crossing the Proclamation Line onto Haudenosaunee land, and colonial unity is making them bolder. The Crown claims to protect the Line; the colonists claim their new cause is about liberty. Neither has kept faith before. You must decide where your people's safety lies.",
           "question": "Which power do you judge the lesser threat to your people?",
           "options": [
@@ -344,7 +344,7 @@ export const game = {
           "hooks": "Mirrors the unity theme from the OTHER side — the Haudenosaunee Confederacy was itself a union, now strained by the same pressures."
         },
         {
-          "year": "1774",
+          "year": "1777",
           "situation": "The Confederacy itself is dividing over which side to back — the same unity problem the colonists face, now inside your own alliance. You could fight to hold the Confederacy together behind one choice, or accept that its nations will decide separately.",
           "question": "Do you fight to keep the Confederacy united?",
           "options": [
@@ -380,11 +380,11 @@ export const game = {
       "id": 5,
       "roleId": "franklin",
       "title": "The Room Where They Argue",
-      "subtitle": "Philadelphia — the Continental Congress · 1774–1775",
+      "subtitle": "Philadelphia — the Second Continental Congress · 1775",
       "accentColor": "#7B3F00",
-      "role": "Benjamin Franklin, returned from London, now in the Continental Congress trying to forge the union he failed to build twenty years earlier.",
-      "setting": "Philadelphia — the Continental Congress",
-      "years": "1774–1775",
+      "role": "Benjamin Franklin, home from London in May 1775, now in the Second Continental Congress trying to forge the union he failed to build at Albany.",
+      "setting": "Philadelphia — the Second Continental Congress",
+      "years": "1775",
       "quote": "We must, indeed, all hang together, or most assuredly we shall all hang separately.",
       "quoteSource": "attributed to Benjamin Franklin, 1776",
       "context": [
@@ -392,7 +392,7 @@ export const game = {
       ],
       "decisions": [
         {
-          "year": "1774",
+          "year": "1775",
           "situation": "The Congress is split between those pushing toward independence and those desperate to reconcile with the Crown. Forcing the issue could shatter the fragile cooperation you've built; delaying could waste the moment. The union you failed to make in 1754 is within reach — or could collapse again.",
           "question": "Do you press the divided Congress toward a decision?",
           "options": [
@@ -419,13 +419,13 @@ export const game = {
         },
         {
           "year": "1775",
-          "situation": "To hold the union together, the Southern colonies demand that any move toward independence leave slavery untouched — and that language condemning the slave trade be struck from consideration. Unity is possible, but only at that price. You oppose slavery. You also know the union dies without the South.",
-          "question": "Do you accept the compromise that keeps the union whole?",
+          "situation": "In July 1775 you bring Congress a plan you have carried since Albany: a lasting union of the colonies, with a Congress that can act for all of them. Many delegates still hope the King will make peace. A permanent union sounds like independence before most of them are ready to say the word.",
+          "question": "Do you put your plan of union on the record?",
           "options": [
             {
               "label": "A",
-              "text": "Accept the compromise to preserve unity",
-              "consequence": "You swallow the bitter bargain: unity now, at the cost of the enslaved people the new nation will not free. The union survives — built on a promise deferred, a wound written into the foundation. You have chosen the union that exists over the justice that doesn't, and you know exactly what it costs and who pays it.",
+              "text": "Read the plan to Congress now",
+              "consequence": "You read it aloud. Congress lets you, on one condition: it stays out of the official record. Most delegates aren't ready to talk about a permanent union while they still hope for peace with the King. But the idea is in the room now, and a year from now Congress will need a plan of union after all.",
               "meters": {
                 "Unity": 2,
                 "Liberty": -2
@@ -433,8 +433,8 @@ export const game = {
             },
             {
               "label": "B",
-              "text": "Refuse to build union on that bargain",
-              "consequence": "You refuse to strike the condemnation of slavery, standing on principle. It is honest — and it fractures the coalition, the Southern colonies pulling back. You have kept faith with the enslaved and lost the union that might have, someday, freed them. There is no clean choice here.",
+              "text": "Hold the plan until the moderates are ready",
+              "consequence": "You keep the plan in your pocket and let the moderates make one more try for peace. You keep their trust, and you lose a little time. When Congress finally needs a plan of union, it will have to build one in a hurry.",
               "meters": {
                 "Liberty": 1,
                 "Unity": -2
@@ -445,7 +445,7 @@ export const game = {
         }
       ],
       "hingeQuestion": {
-        "question": "The union of 1776 was bought with a compromise over slavery that betrayed the very words 'all men are created equal.' When unity requires leaving someone out, is a flawed union better than no union — and who should get to decide?",
+        "question": "In 1775, Congress wasn't ready to make the union permanent while many delegates still hoped for peace with the King. When is it wise to wait until others are ready, and when does waiting cost you the moment?",
         "reflection": true,
         "prediction": false
       }
@@ -456,7 +456,7 @@ export const game = {
       "title": "All Men Are Created Equal",
       "subtitle": "Philadelphia — the drafting of the Declaration · 1776",
       "accentColor": "#7B3F00",
-      "role": "Benjamin Franklin, helping shape the Declaration — a promise of liberty made by a union that has already agreed not to keep it for everyone.",
+      "role": "Benjamin Franklin, helping shape the Declaration — a promise of liberty made by a union that isn't ready to keep it for everyone.",
       "setting": "Philadelphia — the drafting of the Declaration",
       "years": "1776",
       "quote": "We hold these truths to be self-evident, that all men are created equal.",
@@ -499,7 +499,7 @@ export const game = {
             {
               "label": "A",
               "text": "A standard to be lived up to over time",
-              "consequence": "You understand the words as a promise made to the future — a measuring stick the nation has just handed to everyone it left out, including the people in the seats you've already played. Wheatley, the enslaved, Brant's nation, women, the poor — all can now hold the country to its own words. The promise is unkept, but it is written down, and that changes everything.",
+              "consequence": "You understand the words as a promise made to the future — a measuring stick the nation has just handed to everyone it left out. The enslaved, Brant's nation, women, the poor — all can now hold the country to its own words. The promise is unkept, but it is written down, and that changes everything.",
               "meters": {
                 "Liberty": 2,
                 "Unity": 1
@@ -528,10 +528,10 @@ export const game = {
       "id": 7,
       "roleId": "franklin",
       "title": "The Weak Bond",
-      "subtitle": "The Continental Congress — drafting the Articles of Confederation · 1777–1781",
+      "subtitle": "Paris — the American mission to France · 1777–1781",
       "accentColor": "#7B3F00",
-      "role": "Benjamin Franklin and the framers, achieving union at last — a union so fearful of central power it may be too weak to survive.",
-      "setting": "The Continental Congress — drafting the Articles of Confederation",
+      "role": "Benjamin Franklin in Paris, winning France's help for a union so fearful of central power that it can't pay its own way.",
+      "setting": "Paris — the American mission to France",
       "years": "1777–1781",
       "quote": "",
       "quoteSource": "",
@@ -541,13 +541,13 @@ export const game = {
       "decisions": [
         {
           "year": "1777",
-          "situation": "The Articles are being written, and the same fear that killed the Albany Plan is back: the states will not grant the central government real power — not to tax, not to compel. You could argue for a stronger union and risk rejection again, or accept the weak bond as the only union the states will accept.",
-          "question": "Do you push for a stronger central government, knowing the risk?",
+          "situation": "You've been in Paris since December 1776, asking France to help the American war. Back home, Congress has just approved the Articles of Confederation and sent them to the states. Under the Articles, Congress can't tax anyone. It can only ask the states for money, so it is fighting the war with paper money and with whatever it can borrow, and much of that borrowing will have to come from France. In early December 1777, news of the American victory at Saratoga reaches Paris, and the French begin to talk seriously about an alliance. The French want to know whether the Americans will hold together and keep fighting, or make peace with Britain.",
+          "question": "What do you tell the French about the union you represent?",
           "options": [
             {
               "label": "A",
-              "text": "Argue for a union with real power",
-              "consequence": "You warn that a government that cannot tax or enforce cannot survive a crisis. You are right — and you are ignored, as you were at Albany. The states will not surrender the authority. You have seen this failure before, and you suspect the nation will have to learn the lesson the hard way.",
+              "text": "Promise them it's stronger than it looks",
+              "consequence": "You talk up the union's strength. France signs an alliance with the United States in February 1778, and the loans begin. But you've promised more than this Congress can deliver. A government that can't tax can't repay, and every loan you win is a debt the weak bond will have to answer for.",
               "meters": {
                 "Unity": 1,
                 "Interest": -1
@@ -555,8 +555,8 @@ export const game = {
             },
             {
               "label": "B",
-              "text": "Accept the weak bond as the only union possible",
-              "consequence": "You accept that a weak union is the only one the states will agree to — better a fragile bond than none. It holds the country together through the war. But you have built the same too-light union you settled for at Albany, and you can already feel where it will strain.",
+              "text": "Be honest that it's weak, and ask for help anyway",
+              "consequence": "You tell them plainly: Congress can only ask, not collect, so it needs its friends. France signs the alliance in February 1778 anyway, because it wants Britain beaten. You've kept your word honest, and you know exactly what you're borrowing against: a union too weak to pay its own way.",
               "meters": {
                 "Unity": 1,
                 "Interest": 1
@@ -567,7 +567,7 @@ export const game = {
         },
         {
           "year": "1781",
-          "situation": "The Articles are ratified. The union exists — weak, but real. Before you close this chapter of your life, you must decide how to hand this fragile, unfinished union to the generation that comes next: as a finished achievement, or as an unsolved problem they will have to face.",
+          "situation": "On March 1, 1781, Maryland, the last state to hold out, signs the Articles, and the union is official at last. Congress still can't tax. For years it has been drawing bills of exchange on you in Paris, often without first knowing whether you have the money, and you've had to get most of it from the French government. You are 75, and you've asked Congress to let you retire. Before you close this chapter of your life, you must decide how to hand this fragile, unfinished union to the generation that comes next.",
           "question": "How do you pass on the union you've built?",
           "options": [
             {
