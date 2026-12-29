@@ -20,3 +20,14 @@
 .meter-label, .quote-source, .chapter-sub, .chapter-num { color: #c4ad7c; }
 .chapter-sub { font-size: 14px; }
 .role-tag { color: #e6d6ae; line-height: 1.5; }
+/* period portraits, each with its credit line (BK 2026-12-29 13:40) */
+.portrait-fig { width: clamp(140px, 30%, 210px); margin: 0; }
+.portrait-fig .slot--portrait { width: 100%; }
+.portrait-fig figcaption { font: italic 13px/1.45 'Libre Baskerville', Georgia, serif; color: #c4ad7c; margin-top: 9px; }
+@media (max-width: 560px) { .portrait-fig { width: 100%; display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: end; } .portrait-fig figcaption { margin: 0; } }
+.portrait-fig .slot__img { filter: none; }
+.portrait-fig .slot::before, .portrait-fig .slot::after { display: none; }
+.portrait-fig .slot--portrait { box-shadow: 0 0 0 1px rgba(193,119,0,.45); }
+.portrait-fig { margin-bottom: 24px; }
+.main-panel p.body-text[style] { color: #c9bb98 !important; }
+.main-panel p.body-text[style] strong { color: #e6d6ae !important; }

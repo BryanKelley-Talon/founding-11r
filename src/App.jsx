@@ -339,7 +339,12 @@ function ChapterIntro({ chapter, onContinue }) {
     <div style={{ '--accent': accent }}>
       {header}
       <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', marginTop: backdrop ? 22 : 0, flexWrap: 'wrap' }}>
-        {portrait && <ImageSlot variant="portrait" src={portrait} accent={accent} alt={`Portrait: ${chapter.role}`} />}
+        {portrait && (
+          <figure className="portrait-fig">
+            <ImageSlot variant="portrait" src={portrait} accent={accent} alt={`Portrait of ${(IMAGES.portraitCredits?.[chapter.roleId] || '').split(', by ')[0]}`} />
+            <figcaption>{IMAGES.portraitCredits?.[chapter.roleId]}</figcaption>
+          </figure>
+        )}
         <div style={{ flex: 1, minWidth: 260 }}>
           <div className="role-tag">Your Role: {chapter.role}</div>
           {chapter.quote && (
