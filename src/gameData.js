@@ -77,7 +77,7 @@ export const game = {
     "hero": "backdrops/hero.webp",
     "chapterBackdrops": { "1": "backdrops/ch1.webp", "2": "backdrops/ch2.webp", "3": "backdrops/ch3.webp", "4": "backdrops/ch4.webp", "5": "backdrops/ch5.webp", "6": "backdrops/ch6.webp", "7": "backdrops/ch7.webp" },
     "portraits": { "franklin": "portraits/franklin.webp", "speculator": "portraits/washington.webp", "hutchinson": "portraits/hutchinson.webp", "brant": "portraits/brant.webp" },
-    "portraitCredits": { "franklin": "Benjamin Franklin, by David Martin, 1767. White House Collection.", "speculator": "George Washington, by Charles Willson Peale, 1772. Washington and Lee University.", "hutchinson": "Thomas Hutchinson, by Edward Truman, 1741. Massachusetts Historical Society.", "brant": "Joseph Brant (Thayendanegea), by George Romney, 1776. National Gallery of Canada." },
+    "portraitCredits": { "franklin": "Benjamin Franklin, by David Martin, 1767. White House Collection, 1962.187.1.", "speculator": "George Washington, by Charles Willson Peale, 1772. Washington and Lee University, U1897.1.1.", "hutchinson": "Thomas Hutchinson, by Edward Truman, 1741. Massachusetts Historical Society, Artwork 01.135.", "brant": "Joseph Brant (Thayendanegea), by George Romney, 1776. National Gallery of Canada, 8005." },
     "inserts": {}
   },
   "chapters": [
