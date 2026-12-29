@@ -218,7 +218,7 @@ function TitleScreen({ onStart, onResume, hasSave }) {
   // Art path: masthead composited over the hero backdrop's scrim.
   if (hero) {
     return (
-      <div style={{ '--accent': META.accent }}>
+      <div className="title-pic" style={{ '--accent': META.accent }}>
         <ImageSlot variant="hero" src={hero} accent={META.accent} alt={`${META.title}: ${META.subtitle}`}>
           <div style={{ textAlign: 'center', width: '100%' }}>
             <TitleMasthead onStart={onStart} onResume={onResume} hasSave={hasSave} />
@@ -297,8 +297,12 @@ function ChapterHub({ completed, onSelect, meters, onShowVerdict }) {
               key={meta.id}
               className={`chapter-card ${isDone ? 'complete' : ''}`}
               style={{ '--accent': accent, borderColor: isDone ? accent + '44' : undefined }}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(meta.id) } }}
               onClick={() => onSelect(meta.id)}
             >
+              {backdropSrc(meta.id) && <img className="chapter-pic" src={`/images/${backdropSrc(meta.id)}`} alt="" loading="lazy" />}
               <div className="chapter-num">
                 Chapter {meta.id} {isDone ? '✓' : ''}
               </div>

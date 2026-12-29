@@ -1,0 +1,22 @@
+/* The picture polish (BK 2026-12-29 13:15 and 13:18; eight Gemini paintings). Loads last.
+   Lighter tint so the paintings keep their color, the title over a full-page picture, a picture on every chapter card,
+   and the small labels large and light enough to read on a Chromebook. No words changed. */
+:root { --treat-intensity: 0.25; }
+.slot::before { opacity: 0.08; }
+.title-pic { position: absolute; top: 0; left: 0; width: 100%; }
+.title-pic .slot--hero { aspect-ratio: auto; max-height: none; min-height: 100vh; min-height: 100dvh; display: grid; }
+.title-pic .slot__img { position: absolute; inset: 0; object-position: 30% 40%; }
+.title-pic .slot__scrim { background: radial-gradient(90% 80% at 50% 52%, rgba(12,9,8,.74) 0%, rgba(12,9,8,.52) 42%, rgba(12,9,8,.05) 100%); }
+.title-pic .slot__overlay { position: relative; justify-content: center; padding: 24px 20px; }
+.title-pic .slot__overlay p { color: #efe4c8 !important; margin-top: 18px !important; margin-bottom: 18px !important; line-height: 1.65 !important; max-width: 600px !important; margin-inline: auto !important; }
+.title-pic .slot__overlay span { color: #f0dca8 !important; font-size: max(13px, 1em); white-space: normal !important; }
+.title-pic h1.game-title { color: #E89923; font-size: clamp(4rem, 13vw, 7.5rem); }
+.title-pic .btn-primary, .main-panel .btn-primary { font-size: 14px !important; }
+.chapter-card { overflow: hidden; }
+.chapter-pic { display: block; width: calc(100% + 40px); max-width: none; margin: -22px -20px 14px; aspect-ratio: 16 / 9; object-fit: cover; }
+.chapter-card:focus-visible { outline: 3px solid #E89923; outline-offset: 2px; }
+.slot--frontispiece .slot__overlay .eyebrow { color: #f0dca8; opacity: 1; margin-bottom: 6px; }
+.eyebrow, .meter-label, .quote-source, .chapter-num, .role-tag { font-size: 12.5px; letter-spacing: 0.12em; }
+.meter-label, .quote-source, .chapter-sub, .chapter-num { color: #c4ad7c; }
+.chapter-sub { font-size: 14px; }
+.role-tag { color: #e6d6ae; line-height: 1.5; }
