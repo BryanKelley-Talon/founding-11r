@@ -210,6 +210,9 @@ function TitleMasthead({ onStart, onResume, hasSave }) {
           </button>
         )}
       </div>
+      <p style={{ color: '#ede3d2', fontSize: 14, lineHeight: 1.6, marginTop: 22 }}>
+        Scenes made with Gemini (AI). The four portraits are real paintings from the 1700s.
+      </p>
       {asking && (
         <div role="alertdialog" aria-label={ENGINE.eraseAsk} style={{ marginTop: 20 }}>
           <p style={{ color: '#fff3d6', fontSize: 18, marginBottom: 14 }}>{ENGINE.eraseAsk}</p>
