@@ -19,7 +19,7 @@ export const SHEET = {
   explanationEnd: 'Same decision, twice. The second one says what the outcome taught.',
   questions: [
     { id: 'q1', head: '1 · THE ONE YOU’D TAKE BACK', q: 'Go to your starred decision. What did you not know at the time you chose? Not “I was wrong” — name the thing that arrived afterward, and say what it changed.' },
-    { id: 'q2', head: '2 · YOU HAD ALREADY MET HIM', q: 'Chapter 1 is Join, or Die — Albany, 1754. You read that cartoon and Franklin’s own article as Document 16 in 11.1 Casefile B. Playing him, what did you understand about that plan that reading it did not give you?' },
+    { id: 'q2', head: '2 · YOU HAD ALREADY MET HIM', q: 'Chapter 1 is Join, or Die — Albany, 1754. You read that cartoon and Franklin’s own article in class. Playing him, what did you understand about that plan that reading it did not give you?' },
     { id: 'q3', head: '3 · WHO HAD THE FEWEST CHOICES', q: 'Four people: Franklin · Washington · Hutchinson · Brant. Name the one whose choices were most constrained, and say exactly what constrained them. This is not about who you liked.' },
     { id: 'q4', head: '4 · SOMEONE AT YOUR TABLE CHOSE DIFFERENTLY', q: 'Find one person who chose differently in a chapter you both played. Write their choice and their reason. Then defend yours — or say why you just changed your mind.' },
   ],
