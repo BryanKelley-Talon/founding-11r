@@ -28,3 +28,4 @@
   .log-q, .log-opt { grid-column: 1; } .log-star { grid-column: 2; grid-row: 1 / span 3; }
   .log-names { grid-template-columns: 1fr; }
 }
+.choice-card:focus-visible, .chapter-card:focus-visible, .btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }

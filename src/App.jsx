@@ -259,7 +259,7 @@ function HowToPlay({ onContinue }) {
     ['Your Role', 'Each chapter places you inside a specific historical actor — not an observer. Your decisions are their decisions.'],
     ['The Gauges', `${METER_CONFIG.length} forces shape this era: ${gaugeList}. Your choices shift all of them.`],
     ['No Right Answers', 'Every decision involves real trade-offs. The most historically accurate choice is not always the most morally comfortable one.'],
-    ['Regents Hinge', 'Each chapter closes with a Regents-style analytical question. Full explanations are provided regardless of your answer.'],
+    ['Regents Hinge', 'Each chapter closes with a Regents-style analytical question.'],
     ['Your Verdict', `After all ${CHAPTERS.length} chapters, your accumulated choices determine which version of this era you built — or failed to build.`],
   ]
   return (
@@ -422,6 +422,9 @@ function DecisionScreen({ chapter, decisionIndex, selected, onSelect }) {
         <div
           key={opt.label}
           className={`choice-card ${selected === opt.label ? 'selected' : ''}`}
+          role="button"
+          tabIndex={0}
+          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!selected) onSelect(opt.label) } }}
           onClick={() => !selected && onSelect(opt.label)}
         >
           <div className="choice-label">Option {opt.label}</div>
@@ -478,7 +481,7 @@ function HingeScreen({ chapter, answer, onAnswer, onContinue, log, onLog }) {
   if (hq.reflection || !hq.options) {
     return (
       <div style={{ '--accent': accent }}>
-        <span className="eyebrow">{hq.prediction ? 'Prediction' : 'Reflection'}</span>
+        {!hq.prediction && <span className="eyebrow">Reflection</span>}
         <h2 className="screen-title" style={{ fontSize: '1.15rem', marginBottom: 16 }}>{hq.question}</h2>
         <p className="body-text" style={{ color: '#9a8a6a', fontSize: 14 }}>
           There is no single right answer — your reasoning is the point.
