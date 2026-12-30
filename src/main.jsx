@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
+import './styles/log.css'
 import './styles/treatment.css'
 import './styles/pictures.css'
 

@@ -15,6 +15,8 @@
 import { useState, useEffect } from 'react'
 import game from './gameData.js'
 import ImageSlot from './components/ImageSlot.jsx'
+import GameLog from './components/GameLog.jsx'
+import { SHEET, ENGINE } from './logWords.js'
 
 const META = game.meta
 const CHAPTERS = game.chapters
@@ -26,8 +28,6 @@ const SAVE_KEY = META.saveKey
 const DECISION_LETTERS = ['a', 'b', 'c', 'd', 'e']
 // Meter scale: this game runs 0–5 (Unity/Interest/Liberty); 1900 runs 0–100.
 const METER_MAX = game.meters?.max || 100
-// Home timeline (the Flashpoint landing page) — exit link at chapter/game end.
-const TIMELINE_URL = 'https://flashpointhistory.com'
 
 // Chapter-select metadata derived from the chapters themselves.
 const ALL_CHAPTER_META = CHAPTERS.map(c => ({ id: c.id, title: c.title, subtitle: c.subtitle }))
@@ -142,6 +142,7 @@ function ProgressPips({ total, current }) {
 
 // ── TITLE ─────────────────────────────────────────────────
 function TitleMasthead({ onStart, onResume, hasSave }) {
+  const [asking, setAsking] = useState(false)
   return (
     <>
       <div
@@ -200,8 +201,8 @@ function TitleMasthead({ onStart, onResume, hasSave }) {
       </p>
 
       <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <button className="btn btn-primary" onClick={onStart} style={{ '--accent': META.accent, background: META.accent, padding: '16px 48px', fontSize: 12 }}>
-          {hasSave ? 'New Game' : 'Begin'}
+        <button className="btn btn-primary" onClick={() => (hasSave ? setAsking(true) : onStart())} style={{ '--accent': META.accent, background: META.accent, padding: '16px 48px', fontSize: 12 }}>
+          {hasSave ? ENGINE.startOver : 'Begin'}
         </button>
         {hasSave && (
           <button className="btn btn-outline" onClick={onResume} style={{ '--accent': META.accent, padding: '16px 48px', fontSize: 12 }}>
@@ -209,6 +210,15 @@ function TitleMasthead({ onStart, onResume, hasSave }) {
           </button>
         )}
       </div>
+      {asking && (
+        <div role="alertdialog" aria-label={ENGINE.eraseAsk} style={{ marginTop: 20 }}>
+          <p style={{ color: '#fff3d6', fontSize: 18, marginBottom: 14 }}>{ENGINE.eraseAsk}</p>
+          <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button className="btn btn-primary" autoFocus onClick={() => setAsking(false)}>{ENGINE.eraseNo}</button>
+            <button className="btn btn-secondary" onClick={onStart}>{ENGINE.eraseYes}</button>
+          </div>
+        </div>
+      )}
     </>
   )
 }
@@ -269,7 +279,7 @@ function HowToPlay({ onContinue }) {
 }
 
 // ── CHAPTER HUB (chapters ALWAYS unlocked — worksheet-as-save-file) ────────
-function ChapterHub({ completed, onSelect, meters, onShowVerdict }) {
+function ChapterHub({ completed, onSelect, meters, onShowVerdict, onLog, started }) {
   const allDone = completed.length >= CHAPTERS.length
   const verdict = getVerdict(meters)
   return (
@@ -313,6 +323,7 @@ function ChapterHub({ completed, onSelect, meters, onShowVerdict }) {
           )
         })}
       </div>
+      {started && <button className="btn btn-outline" style={{ marginTop: 24 }} onClick={onLog}>{ENGINE.open}</button>}
     </div>
   )
 }
@@ -454,7 +465,7 @@ function CrisisScreen({ chapter, onContinue }) {
 }
 
 // ── HINGE ─────────────────────────────────────────────────
-function HingeScreen({ chapter, answer, onAnswer, onContinue }) {
+function HingeScreen({ chapter, answer, onAnswer, onContinue, log, onLog }) {
   const accent = chapter.accentColor
   const hq = chapter.hingeQuestion
   const answered = answer !== null
@@ -467,9 +478,14 @@ function HingeScreen({ chapter, answer, onAnswer, onContinue }) {
         <span className="eyebrow">{hq.prediction ? 'Prediction' : 'Reflection'}</span>
         <h2 className="screen-title" style={{ fontSize: '1.15rem', marginBottom: 16 }}>{hq.question}</h2>
         <p className="body-text" style={{ color: '#9a8a6a', fontSize: 14 }}>
-          There is no single right answer — your reasoning is the point. Write your
-          response on your worksheet{hq.prediction ? '; you’ll return to it in a later era' : ''}.
+          There is no single right answer — your reasoning is the point.
         </p>
+        {hq.prediction && (
+          <label style={{ display: 'grid', gap: 8, fontWeight: 700, color: '#ede3d2', fontSize: 15 }}>
+            {SHEET.prediction}
+            <textarea className="hinge-write" value={log.prediction || ''} onChange={e => onLog({ prediction: e.target.value })} />
+          </label>
+        )}
         <div style={{ marginTop: 18 }}>
           <button className="btn btn-primary" onClick={onContinue}>Complete Chapter →</button>
         </div>
@@ -522,14 +538,13 @@ function ChapterEnd({ chapter, onHub }) {
         <button className="btn btn-primary" onClick={onHub}>
           {chapter.id < CHAPTERS.length ? 'Next Chapter →' : 'Final Verdict →'}
         </button>
-        <a className="btn btn-secondary" href={TIMELINE_URL}>↩ Flashpoint Timeline</a>
       </div>
     </div>
   )
 }
 
 // ── FULL VERDICT ──────────────────────────────────────────
-function VerdictScreen({ meters, onHub }) {
+function VerdictScreen({ meters, onHub, onLog }) {
   const v = getVerdict(meters)
   return (
     <div style={{ '--accent': v.color }}>
@@ -558,11 +573,11 @@ function VerdictScreen({ meters, onHub }) {
       </div>
       <hr className="divider" />
       <p className="body-text" style={{ fontSize: 13, color: '#6a5a42' }}>
-        Use the reflection journal to connect these outcomes to the Regents standards. Play again to explore how different choices shape different historical outcomes.
+        Play again to explore how different choices shape different historical outcomes.
       </p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 8 }}>
+        <button className="btn btn-primary" onClick={onLog}>{ENGINE.open}</button>
         <button className="btn btn-secondary" onClick={onHub}>Back to Chapter Select</button>
-        <a className="btn btn-primary" href={TIMELINE_URL}>↩ All Flashpoint Games</a>
       </div>
     </div>
   )
@@ -582,6 +597,7 @@ export default function App() {
   const [hingeAnswer, setHingeAnswer] = useState(null)
   const [showCrisis, setShowCrisis] = useState(false)
   const [allChoices, setAllChoices] = useState({})
+  const [log, setLog] = useState({}) // star, prediction, q1-q4: typed on the log, kept in this browser with the game (P63)
 
   const chapter = CHAPTERS.find(c => c.id === chapterId) || null
   const accentColor = chapter?.accentColor || META.accent
@@ -627,6 +643,7 @@ export default function App() {
       if (s.meters) setMeters((restored.meters = s.meters))
       if (s.completed) setCompleted((restored.completed = s.completed))
       if (s.allChoices) setAllChoices((restored.allChoices = s.allChoices))
+      if (s.log) setLog(s.log)
       setHasSave(true)
     }
 
@@ -646,7 +663,13 @@ export default function App() {
   }, [])
 
   function saveGame(newMeters, newCompleted, newChoices) {
-    writeSave({ meters: newMeters, completed: newCompleted, allChoices: newChoices })
+    writeSave({ meters: newMeters, completed: newCompleted, allChoices: newChoices, log })
+    setHasSave(true)
+  }
+  function writeLog(part) {
+    const next = { ...log, ...part }
+    setLog(next)
+    writeSave({ meters, completed, allChoices, log: next })
     setHasSave(true)
   }
 
@@ -657,7 +680,13 @@ export default function App() {
     setMeters(INIT_METERS)
     setCompleted([])
     setAllChoices({})
+    setLog({})
     setScreen('howtoplay')
+  }
+
+  function openLog() {
+    setScreen('log')
+    window.scrollTo(0, 0)
   }
 
   function resumeGame() {
@@ -684,7 +713,8 @@ export default function App() {
 
     const newChoices = {
       ...allChoices,
-      [chapterId]: [...(allChoices[chapterId] || []), label],
+      // by decision, so a replayed chapter replaces its line on the log
+      [chapterId]: Object.assign([...(allChoices[chapterId] || [])], { [decisionIdx]: label }),
     }
     setAllChoices(newChoices)
     saveGame(newMeters, completed, newChoices)
@@ -737,7 +767,7 @@ export default function App() {
 
       {screen === 'hub' && (
         <MainPanel meters={meters} accent={META.accent}>
-          <ChapterHub completed={completed} onSelect={openChapter} meters={meters} onShowVerdict={() => setScreen('verdict')} />
+          <ChapterHub completed={completed} onSelect={openChapter} meters={meters} onShowVerdict={() => setScreen('verdict')} onLog={openLog} started={Object.keys(allChoices).length > 0} />
         </MainPanel>
       )}
 
@@ -781,7 +811,7 @@ export default function App() {
 
       {screen === 'hinge' && chapter && (
         <MainPanel meters={meters} accent={accentColor}>
-          <HingeScreen chapter={chapter} answer={hingeAnswer} onAnswer={a => setHingeAnswer(a)} onContinue={afterHinge} />
+          <HingeScreen chapter={chapter} answer={hingeAnswer} onAnswer={a => setHingeAnswer(a)} onContinue={afterHinge} log={log} onLog={writeLog} />
         </MainPanel>
       )}
 
@@ -793,7 +823,14 @@ export default function App() {
 
       {screen === 'verdict' && (
         <MainPanel meters={meters} accent={getVerdict(meters).color}>
-          <VerdictScreen meters={meters} onHub={() => setScreen('hub')} />
+          <VerdictScreen meters={meters} onHub={() => setScreen('hub')} onLog={openLog} />
+        </MainPanel>
+      )}
+
+      {screen === 'log' && (
+        <MainPanel meters={meters} accent={META.accent}>
+          <GameLog chapters={CHAPTERS} choices={allChoices} log={log} onLog={writeLog} standards={META.standardsLine}
+            verdict={completed.length >= CHAPTERS.length ? getVerdict(meters).title : ''} onHub={() => setScreen('hub')} />
         </MainPanel>
       )}
     </div>

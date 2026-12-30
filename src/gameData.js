@@ -34,7 +34,7 @@ export const game = {
     "period": "1754–1781",
     "saveKey": "flashpoint_1776",
     "subdomain": "founding.flashpointhistory.com",
-    "standardsLine": "11.1",
+    "standardsLine": "11.2",
     "format": "Multi-protagonist (Crossroads) · 7 chapters · 2 decisions each",
     "deck": "In an age when no one knew a nation would result, thirteen colonies with thirteen sets of interests had to decide whether — and how — to stand together. Why is unity so hard for people who share a cause, and what does it cost when they finally achieve it?",
     "tagline": "Can people who share a cause actually stand together?",

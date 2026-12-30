@@ -1,0 +1,30 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.game-log h3 { font-family: var(--font-label); font-size: 14px; letter-spacing: .05em; color: #e8b768; margin: 28px 0 10px; line-height: 1.5; }
+.game-log .screen-title { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+.log-second { margin-top: 44px; }
+.log-star-line, .log-ask, .log-verdict, .log-steps, .log-keeps, .log-explain p { color: #d9ccab; font-size: 16px; line-height: 1.65; }
+.log-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr 48px; gap: 14px; align-items: center; border-top: 1px solid #4a3a20; padding: 10px 0; }
+.log-q { color: #ede3d2; font-size: 15px; line-height: 1.5; }
+.log-opt { display: flex; gap: 10px; align-items: center; color: #b3a582; font-size: 15px; line-height: 1.45; }
+.ring { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; border: 2px solid transparent; }
+.log-opt.on { color: #fff3d6; font-weight: 700; }
+.log-opt.on .ring { border-color: #e8b768; }
+.log-star { width: 48px; height: 48px; background: none; border: 1px solid #7d6538; color: #e8b768; font-size: 24px; cursor: pointer; }
+.log-star[aria-pressed="true"] { background: #7b3f00; color: #fff; }
+.log-star:disabled { opacity: .35; cursor: default; }
+.game-log textarea, .log-names input, .hinge-write { width: 100%; background: #f7f0e1; color: #221d18; border: 2px solid #a08858; padding: 12px; font: 17px/1.6 var(--font-body); }
+.game-log textarea, .hinge-write { resize: vertical; min-height: 120px; }
+.log-ask { margin-bottom: 10px; }
+.log-explain { background: #1c1409; border-left: 4px solid #c17700; padding: 16px 20px; color: #ede3d2; margin-bottom: 8px; }
+.log-names { display: grid; grid-template-columns: 1fr 1fr 160px; gap: 14px; margin-top: 34px; }
+.log-names label { color: #ede3d2; font-size: 15px; display: grid; gap: 6px; }
+.log-say { min-height: 28px; margin-top: 10px; color: #ffb98a; font-size: 16px; }
+.log-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.log-steps { margin: 18px 0 14px 22px; }
+.log-keeps { font-size: 15px; }
+.game-log :focus-visible, .hinge-write:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .log-row { grid-template-columns: 1fr 48px; }
+  .log-q, .log-opt { grid-column: 1; } .log-star { grid-column: 2; grid-row: 1 / span 3; }
+  .log-names { grid-template-columns: 1fr; }
+}
